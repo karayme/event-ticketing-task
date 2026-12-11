@@ -1,8 +1,9 @@
-import {json} from 'express';
+import express from 'express';
 
-import db from './Db/db.js';
+import db from '../Db/db.js';
 
 const users = db.users
+
 
 //getting all users
 export const getAllUser = (req, res) => {
@@ -71,3 +72,5 @@ export const deleteUser = (req, res) => {
         users: deletedUser[0]
     })
 }
+
+
