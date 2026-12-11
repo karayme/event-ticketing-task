@@ -4,18 +4,19 @@ import chalk from 'chalk';
 import db from './Db/db.js';
 
 import usersRoutes from "./Routes/users.route.js"
+import eventsRoutes from "./Routes/events.route.js"
 
 //console.log(db)
 
-const events = express();
+const api = express();
 
-events.use(express.json()); //inbuilt method that helps express to use date that recieved from the front end
-
-events.use("/users", usersRoutes)
-
-
+api.use(express.json()); //inbuilt method that helps express to use date that recieved from the front end
+api.use("/users", usersRoutes);
+api.use('/events', eventsRoutes);
 
 
-events.listen(3001, () => {
+
+
+api.listen(3001, () => {
     console.log(chalk.green(`server running on http://localhost:3001`))
 });
