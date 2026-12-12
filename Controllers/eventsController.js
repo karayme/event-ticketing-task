@@ -15,7 +15,7 @@ export const getAllEvents = (req, res) => {
     if(!event){
         return res.status(404).json({error: "event not found"});
     }
-    return res.json(events)
+    return res.json(event)
 };
 
 export const addNewEvent = (req, res) => {
